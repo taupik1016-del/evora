@@ -30,12 +30,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install ImageMagick
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
       - name: Prepare new EVORA logo icons
         run: |
-          mkdir -p assets
+          mkdir -p assets icons
           base64 --decode assets/evora-logo.png.b64 > assets/evora-logo.png
-          magick assets/evora-logo.png -filter Lanczos -resize 192x192 icons/icon-192.png
-          magick assets/evora-logo.png -filter Lanczos -resize 512x512 icons/icon-512.png
+          convert assets/evora-logo.png -filter Lanczos -resize 192x192 icons/icon-192.png
+          convert assets/evora-logo.png -filter Lanczos -resize 512x512 icons/icon-512.png
           cp icons/icon-512.png icons/maskable-512.png
           cp assets/evora-logo.png icons/apple-touch-icon.png
 
@@ -48,7 +53,7 @@ jobs:
       - name: Generate Android launcher icons
         run: |
           mkdir -p assets
-          magick icons/icon-512.png -filter Lanczos -resize 1024x1024 assets/icon-only.png
+          convert icons/icon-512.png -filter Lanczos -resize 1024x1024 assets/icon-only.png
           npx capacitor-assets generate --android
 
       - name: Sync Capacitor
