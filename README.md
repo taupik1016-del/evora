@@ -27,7 +27,7 @@ Keterbatasan (tanpa server): notifikasi dikirim saat aplikasi terbuka/berjalan d
 Semua data ada di perangkatmu. Jika membersihkan data browser, data ikut terhapus. Gunakan **Profile → Export / Import data (JSON)** untuk backup.
 
 ## Memperbarui aplikasi
-Ganti `index.html` di repository. Jika ada perubahan besar, naikkan nomor `V='evora-v1'` di `sw.js` agar cache lama dibuang.
+Ganti `index.html` di repository. Jika ada perubahan besar, naikkan nomor `V='evora-v1'` di `sw.js` agar cache lama dibuang. 
 
 ## Struktur
 ```
