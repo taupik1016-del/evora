@@ -39,7 +39,8 @@ jobs:
       - name: Generate Android launcher icons
         run: |
           mkdir -p assets
-          cp icons/icon-512.png assets/icon-only.png
+          base64 --decode assets/evora-logo.png.b64 > assets/evora-logo.png
+          magick assets/evora-logo.png -filter Lanczos -resize 1024x1024 assets/icon-only.png
           npx capacitor-assets generate --android
 
       - name: Sync Capacitor
