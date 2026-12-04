@@ -1,7 +1,7 @@
 {
   "appId": "com.evora.app",
   "appName": "EVORA",
-  "webDir": ".",
+  "webDir": "www",
   "backgroundColor": "#0b140a",
   "android": {
     "allowMixedContent": false
