@@ -1,0 +1,30 @@
+{
+  "name": "EVORA – Personal Life Dashboard",
+  "short_name": "EVORA",
+  "description": "Habit tracker, planner, fokus, tujuan, dan jurnal dalam satu aplikasi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b140a",
+  "theme_color": "#0b140a",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
