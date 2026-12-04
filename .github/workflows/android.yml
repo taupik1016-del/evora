@@ -54,6 +54,9 @@ jobs:
         run: |
           mkdir -p assets
           convert icons/icon-512.png -filter Lanczos -resize 1024x1024 assets/icon-only.png
+          # Adaptive launcher icon: use the supplied EVORA logo as foreground, not Capacitor's default placeholder.
+          convert assets/evora-logo.png -resize 720x720 -gravity center -background none -extent 1024x1024 assets/icon-foreground.png
+          convert -size 1024x1024 xc:'#080a08' assets/icon-background.png
           npx capacitor-assets generate --android
 
       - name: Sync Capacitor
