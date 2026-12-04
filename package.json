@@ -1,0 +1,10 @@
+{
+  "name": "evora-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EVORA Android wrapper using Capacitor",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
+  }
+}
