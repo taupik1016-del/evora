@@ -30,6 +30,15 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare new EVORA logo icons
+        run: |
+          mkdir -p assets
+          base64 --decode assets/evora-logo.png.b64 > assets/evora-logo.png
+          magick assets/evora-logo.png -filter Lanczos -resize 192x192 icons/icon-192.png
+          magick assets/evora-logo.png -filter Lanczos -resize 512x512 icons/icon-512.png
+          cp icons/icon-512.png icons/maskable-512.png
+          cp assets/evora-logo.png icons/apple-touch-icon.png
+
       - name: Prepare web assets
         run: npm run build:web
 
@@ -39,8 +48,7 @@ jobs:
       - name: Generate Android launcher icons
         run: |
           mkdir -p assets
-          base64 --decode assets/evora-logo.png.b64 > assets/evora-logo.png
-          magick assets/evora-logo.png -filter Lanczos -resize 1024x1024 assets/icon-only.png
+          magick icons/icon-512.png -filter Lanczos -resize 1024x1024 assets/icon-only.png
           npx capacitor-assets generate --android
 
       - name: Sync Capacitor
